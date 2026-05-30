@@ -1,0 +1,43 @@
+<h1>Quotes</h1>
+
+<h3>Top Ten Tags</h3>
+
+{% for tag in top_tags %}
+    <a href="{% url 'quotes_by_tag' tag.name %}">
+        {{ tag.name }}
+    </a>
+{% endfor %}
+
+<hr>
+
+{% for quote in page_obj %}
+<div>
+    <h3>
+        <a href="{% url 'author_detail' quote.author.id %}">
+            {{ quote.author.fullname }}
+        </a>
+    </h3>
+
+    <p>{{ quote.quote }}</p>
+
+    {% for tag in quote.tags.all %}
+        <a href="{% url 'quotes_by_tag' tag.name %}">
+            #{{ tag.name }}
+        </a>
+    {% endfor %}
+</div>
+<hr>
+{% endfor %}
+
+{% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}">
+        Previous
+    </a>
+{% endif %}
+
+{% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}">
+        Next
+    </a>
+{% endif %}
+
